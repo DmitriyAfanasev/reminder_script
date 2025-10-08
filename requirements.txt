@@ -1,4 +1,13 @@
+isort==6.1.0
+mypy==1.18.2
+mypy_extensions==1.1.0
+pathspec==0.12.1
+psutil==7.1.0
+pulsectl==24.12.0
 PySide6==6.9.2
+PySide6-stubs==6.7.3.0
 PySide6_Addons==6.9.2
 PySide6_Essentials==6.9.2
 shiboken6==6.9.2
+types-psutil==7.0.0.20251001
+typing_extensions==4.15.0
