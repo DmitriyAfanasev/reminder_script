@@ -1,9 +1,12 @@
 import logging
+from typing import TYPE_CHECKING
 
 from PySide6.QtCore import Qt, QPropertyAnimation, QTimer
-from PySide6.QtWidgets import QDialog, QVBoxLayout, QLabel, QWidget
+from PySide6.QtWidgets import QDialog, QVBoxLayout, QLabel
 from PySide6.QtGui import QGuiApplication
 
+if TYPE_CHECKING:
+    from reminder_app import ReminderApp
 
 logger = logging.getLogger(__name__)
 
@@ -20,15 +23,17 @@ class ReminderDialog(QDialog):
         message: str,
         auto_dismiss: bool,
         timeout: int,
-        parent: QWidget | None = None,
-    ):
-        """Инициализирует ReminderDialog.
+        parent: "ReminderApp",
+    ) -> None:
+        """Конструктор диалогового окна ReminderDialog.
 
         :param message: Текст уведомления.
         :param auto_dismiss: Включает автоматическое закрытие через timeout.
         :param timeout: Время в миллисекундах до закрытия (если auto_dismiss=True).
         :param parent: Родительский виджет.
         """
+        logger.debug("Initializing ReminderDialog")
+
         super().__init__(parent)
         self.setObjectName("reminderDialog")
         self.setWindowFlags(Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
@@ -53,6 +58,7 @@ class ReminderDialog(QDialog):
         self.opacity_animation.setStartValue(0.0)
         self.opacity_animation.setEndValue(1.0)
         if auto_dismiss:
+            logger.debug("Starting auto-dismiss timer")
             QTimer.singleShot(timeout, self.close_with_animation)
 
         self.opacity_animation.start()

@@ -1,7 +1,6 @@
 from typing import TYPE_CHECKING
 
 from PySide6.QtCore import QTimer
-
 from PySide6.QtWidgets import QSpinBox
 
 if TYPE_CHECKING:
