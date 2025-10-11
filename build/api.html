@@ -1,0 +1,389 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ru" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Reference &mdash; документация ReminderApp 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e35015f7"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=cd1d70c9"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="prev" title="Добро пожаловать в документацию ReminderApp!" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ReminderApp
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Поиск в документации" aria-label="Поиск в документации" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Меню навигации">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-src.reminder_app">Главное приложение</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.reminder_app.ReminderApp"><code class="docutils literal notranslate"><span class="pre">ReminderApp</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.reminder_app.ReminderApp.cleanup_socket"><code class="docutils literal notranslate"><span class="pre">ReminderApp.cleanup_socket()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.reminder_app.ReminderApp.closeEvent"><code class="docutils literal notranslate"><span class="pre">ReminderApp.closeEvent()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.reminder_app.ReminderApp.quit_app"><code class="docutils literal notranslate"><span class="pre">ReminderApp.quit_app()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.reminder_app.ReminderApp.show_reminder"><code class="docutils literal notranslate"><span class="pre">ReminderApp.show_reminder()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.reminder_app.ReminderApp.show_window"><code class="docutils literal notranslate"><span class="pre">ReminderApp.show_window()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.reminder_app.ReminderApp.start_reminders"><code class="docutils literal notranslate"><span class="pre">ReminderApp.start_reminders()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.reminder_app.ReminderApp.stop_reminders"><code class="docutils literal notranslate"><span class="pre">ReminderApp.stop_reminders()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.reminder_app.ReminderApp.toggle_fullscreen"><code class="docutils literal notranslate"><span class="pre">ReminderApp.toggle_fullscreen()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.reminder_app.ReminderApp.toggle_reminders"><code class="docutils literal notranslate"><span class="pre">ReminderApp.toggle_reminders()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.reminder_app.ReminderApp.update_tray_menu"><code class="docutils literal notranslate"><span class="pre">ReminderApp.update_tray_menu()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#src.title_bar.TitleBar"><code class="docutils literal notranslate"><span class="pre">TitleBar</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.title_bar.TitleBar.mouseDoubleClickEvent"><code class="docutils literal notranslate"><span class="pre">TitleBar.mouseDoubleClickEvent()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-src.workers.__init__">Workers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.workers.dialog_worker.ShowDialogWorker"><code class="docutils literal notranslate"><span class="pre">ShowDialogWorker</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.workers.dialog_worker.ShowDialogWorker.run"><code class="docutils literal notranslate"><span class="pre">ShowDialogWorker.run()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#src.workers.sound_worker.PlayAudioWorker"><code class="docutils literal notranslate"><span class="pre">PlayAudioWorker</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.workers.sound_worker.PlayAudioWorker.run"><code class="docutils literal notranslate"><span class="pre">PlayAudioWorker.run()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-src.focus_spinbox">UI Компоненты</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.focus_spinbox.FocusSpinBox"><code class="docutils literal notranslate"><span class="pre">FocusSpinBox</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.focus_spinbox.FocusSpinBox.focusInEvent"><code class="docutils literal notranslate"><span class="pre">FocusSpinBox.focusInEvent()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.focus_spinbox.FocusSpinBox.mousePressEvent"><code class="docutils literal notranslate"><span class="pre">FocusSpinBox.mousePressEvent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#src.reminder_dialog.ReminderDialog"><code class="docutils literal notranslate"><span class="pre">ReminderDialog</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.reminder_dialog.ReminderDialog.close_with_animation"><code class="docutils literal notranslate"><span class="pre">ReminderDialog.close_with_animation()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Меню навигации для мобильных устройств" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ReminderApp</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Навигация по страницам">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">API Reference</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/api.rst.txt" rel="nofollow"> Просмотреть исходный код страницы</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="api-reference">
+<h1>API Reference<a class="headerlink" href="#api-reference" title="Ссылка на этот заголовок"></a></h1>
+<section id="module-src.reminder_app">
+<span id="id1"></span><h2>Главное приложение<a class="headerlink" href="#module-src.reminder_app" title="Ссылка на этот заголовок"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.reminder_app.ReminderApp">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.reminder_app.</span></span><span class="sig-name descname"><span class="pre">ReminderApp</span></span><a class="reference internal" href="_modules/src/reminder_app.html#ReminderApp"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.reminder_app.ReminderApp" title="Ссылка на это определение"></a></dt>
+<dd><p>Главное окно приложения напоминаний о разминке.</p>
+<p>Управляет интерфейсом, настройками, системным треем, звуковыми уведомлениями
+и предотвращением множественных запусков через UNIX-сокет.
+Класс ReminderApp
+=================</p>
+<p>Класс <cite>ReminderApp</cite> реализует приложение для напоминаний о разминке, которое:</p>
+<ul class="simple">
+<li><p>Показывает уведомления через заданные интервалы.</p></li>
+<li><p>Поддерживает звуковые оповещения.</p></li>
+<li><p>Сворачивается в системный трей.</p></li>
+<li><p>Предотвращает множественные запуски через UNIX-сокет.</p></li>
+<li><p>Сохраняет настройки (интервал, звук, авто-закрытие) в <code class="docutils literal notranslate"><span class="pre">QSettings</span></code>.</p></li>
+</ul>
+<section id="id2">
+<h3>Атрибуты класса<a class="headerlink" href="#id2" title="Ссылка на этот заголовок"></a></h3>
+<ul class="simple">
+<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">SOCKET_PATH</span></code> (str): Путь к UNIX-сокету для предотвращения множественных запусков.</p></li>
+<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">show_window_signal</span></code> (Signal): Сигнал для отображения главного окна.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>Атрибуты экземпляра<a class="headerlink" href="#id3" title="Ссылка на этот заголовок"></a></h3>
+<ul class="simple">
+<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">settings</span></code> (QSettings): Хранит настройки приложения (интервал, звук, авто-закрытие).</p></li>
+<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">reminder_interval</span></code> (int): Интервал напоминаний в минутах.</p></li>
+<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">play_sound</span></code> (bool): Включён ли звук уведомлений.</p></li>
+<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">auto_dismiss</span></code> (bool): Включено ли автоматическое закрытие уведомлений.</p></li>
+<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">running</span></code> (bool): Состояние напоминаний (запущены/остановлены).</p></li>
+<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">is_fullscreen</span></code> (bool): Состояние полноэкранного режима.</p></li>
+<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">start_time</span></code> (datetime): Время начала напоминаний.</p></li>
+<li><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">last_time</span></code> (datetime): Время последнего обновления.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Примечание</p>
+<p>Атрибуты, связанные с виджетами (<code class="docutils literal notranslate"><span class="pre">title_bar</span></code>, <code class="docutils literal notranslate"><span class="pre">interval_slider</span></code> и т.д.),
+а также с потоками (<code class="docutils literal notranslate"><span class="pre">reminder_dialog_thread</span></code>, <code class="docutils literal notranslate"><span class="pre">play_sound_thread</span></code>),
+также доступны для интроспекции через Sphinx.</p>
+</div>
+</section>
+<section id="id4">
+<h3>Методы<a class="headerlink" href="#id4" title="Ссылка на этот заголовок"></a></h3>
+<ul class="simple">
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">__init__()</span></code>: Инициализирует приложение, UI, трей, сокет и настройки.</p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">_get_bool_setting()</span></code>: Преобразует значение <code class="docutils literal notranslate"><span class="pre">QSettings</span></code> в <code class="docutils literal notranslate"><span class="pre">bool</span></code>.</p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">_load_styles()</span></code>: Загружает стили из <code class="docutils literal notranslate"><span class="pre">styles.qss</span></code>.</p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">_setup_ui()</span></code>: Настраивает интерфейс (заголовок, содержимое).</p></li>
+<li><p><a class="reference internal" href="#src.reminder_app.ReminderApp.show_reminder" title="src.reminder_app.ReminderApp.show_reminder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">show_reminder()</span></code></a>: Показывает уведомление и воспроизводит звук.</p></li>
+<li><p><a class="reference internal" href="#src.reminder_app.ReminderApp.start_reminders" title="src.reminder_app.ReminderApp.start_reminders"><code class="xref py py-meth docutils literal notranslate"><span class="pre">start_reminders()</span></code></a>: Запускает напоминания.</p></li>
+<li><p><a class="reference internal" href="#src.reminder_app.ReminderApp.stop_reminders" title="src.reminder_app.ReminderApp.stop_reminders"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stop_reminders()</span></code></a>: Останавливает напоминания.</p></li>
+<li><p><a class="reference internal" href="#src.reminder_app.ReminderApp.toggle_reminders" title="src.reminder_app.ReminderApp.toggle_reminders"><code class="xref py py-meth docutils literal notranslate"><span class="pre">toggle_reminders()</span></code></a>: Переключает состояние напоминаний.</p></li>
+<li><p><a class="reference internal" href="#src.reminder_app.ReminderApp.closeEvent" title="src.reminder_app.ReminderApp.closeEvent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">closeEvent()</span></code></a>: Обрабатывает закрытие окна с выбором действия.</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.reminder_app.ReminderApp.cleanup_socket">
+<span class="sig-name descname"><span class="pre">cleanup_socket</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/reminder_app.html#ReminderApp.cleanup_socket"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.reminder_app.ReminderApp.cleanup_socket" title="Ссылка на это определение"></a></dt>
+<dd><p>Очищает сокет при закрытии приложения.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.reminder_app.ReminderApp.closeEvent">
+<span class="sig-name descname"><span class="pre">closeEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://doc.qt.io/qtforpython-6/PySide6/QtGui/QCloseEvent.html#PySide6.QtGui.QCloseEvent" title="(в PySide v6.10.0)"><span class="pre">QCloseEvent</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/reminder_app.html#ReminderApp.closeEvent"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.reminder_app.ReminderApp.closeEvent" title="Ссылка на это определение"></a></dt>
+<dd><p>Обрабатывает событие закрытия главного окна приложения.</p>
+<p>Если приложение не запущено, то оно сразу завершается.
+В противном случае, показывается диалоговое окно с возможностью выбора действия:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Завершить приложение (закрыть приложение целиком)</p></li>
+<li><p>Свернуть в трей (скрыть приложение в фоновом режиме и оставить его в трее)</p></li>
+<li><p>Отменить закрытие</p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.reminder_app.ReminderApp.quit_app">
+<span class="sig-name descname"><span class="pre">quit_app</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/reminder_app.html#ReminderApp.quit_app"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.reminder_app.ReminderApp.quit_app" title="Ссылка на это определение"></a></dt>
+<dd><p>Обрабатывает закрытие приложения.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.reminder_app.ReminderApp.show_reminder">
+<span class="sig-name descname"><span class="pre">show_reminder</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/reminder_app.html#ReminderApp.show_reminder"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.reminder_app.ReminderApp.show_reminder" title="Ссылка на это определение"></a></dt>
+<dd><p>Показывает уведомление о разминке.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.reminder_app.ReminderApp.show_window">
+<span class="sig-name descname"><span class="pre">show_window</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/reminder_app.html#ReminderApp.show_window"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.reminder_app.ReminderApp.show_window" title="Ссылка на это определение"></a></dt>
+<dd><p>Показывает главное окно приложения (меню).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.reminder_app.ReminderApp.start_reminders">
+<span class="sig-name descname"><span class="pre">start_reminders</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/reminder_app.html#ReminderApp.start_reminders"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.reminder_app.ReminderApp.start_reminders" title="Ссылка на это определение"></a></dt>
+<dd><p>Запускает таймер напоминаний.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.reminder_app.ReminderApp.stop_reminders">
+<span class="sig-name descname"><span class="pre">stop_reminders</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/reminder_app.html#ReminderApp.stop_reminders"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.reminder_app.ReminderApp.stop_reminders" title="Ссылка на это определение"></a></dt>
+<dd><p>Обрабатывает событие клика на кнопке «Остановить напоминания».
+Останавливает таймер напоминаний и меняет состояние кнопок в интерфейсе на:
+- «Запустить напоминания»
+- «Остановить напоминания»
+чтобы наглядно отражать текущее состояние напоминаний в меню.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.reminder_app.ReminderApp.toggle_fullscreen">
+<span class="sig-name descname"><span class="pre">toggle_fullscreen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/reminder_app.html#ReminderApp.toggle_fullscreen"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.reminder_app.ReminderApp.toggle_fullscreen" title="Ссылка на это определение"></a></dt>
+<dd><p>Переключает полноэкранный режим окна.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.reminder_app.ReminderApp.toggle_reminders">
+<span class="sig-name descname"><span class="pre">toggle_reminders</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/reminder_app.html#ReminderApp.toggle_reminders"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.reminder_app.ReminderApp.toggle_reminders" title="Ссылка на это определение"></a></dt>
+<dd><p>Переключает состояние напоминаний (запуск/остановка).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.reminder_app.ReminderApp.update_tray_menu">
+<span class="sig-name descname"><span class="pre">update_tray_menu</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/reminder_app.html#ReminderApp.update_tray_menu"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.reminder_app.ReminderApp.update_tray_menu" title="Ссылка на это определение"></a></dt>
+<dd><p>Обновляет содержимое меню системного трея.</p>
+</dd></dl>
+
+</section>
+</dd></dl>
+
+<dl class="py class" id="module-src.title_bar">
+<dt class="sig sig-object py" id="src.title_bar.TitleBar">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.title_bar.</span></span><span class="sig-name descname"><span class="pre">TitleBar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.reminder_app.ReminderApp" title="src.reminder_app.ReminderApp"><span class="pre">ReminderApp</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/title_bar.html#TitleBar"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.title_bar.TitleBar" title="Ссылка на это определение"></a></dt>
+<dd><p>Заголовок с поддержкой двойного клика.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.title_bar.TitleBar.mouseDoubleClickEvent">
+<span class="sig-name descname"><span class="pre">mouseDoubleClickEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QMouseEvent</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/title_bar.html#TitleBar.mouseDoubleClickEvent"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.title_bar.TitleBar.mouseDoubleClickEvent" title="Ссылка на это определение"></a></dt>
+<dd><p>Обрабатывает двойной клик на заголовке для переключения полноэкранного режима.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-src.workers.__init__">
+<span id="workers"></span><h2>Workers<a class="headerlink" href="#module-src.workers.__init__" title="Ссылка на этот заголовок"></a></h2>
+<dl class="py class" id="module-src.workers.dialog_worker">
+<dt class="sig sig-object py" id="src.workers.dialog_worker.ShowDialogWorker">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.workers.dialog_worker.</span></span><span class="sig-name descname"><span class="pre">ShowDialogWorker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">server_socket</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">socket</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.reminder_app.ReminderApp" title="src.reminder_app.ReminderApp"><span class="pre">ReminderApp</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/workers/dialog_worker.html#ShowDialogWorker"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.workers.dialog_worker.ShowDialogWorker" title="Ссылка на это определение"></a></dt>
+<dd><p>Отдельный поток для обработки сокет-сигнала «показать окно».</p>
+<p>Этот поток не блокирует основной поток GUI и предназначен для прослушивания
+UNIX-сокета. При получении команды <code class="docutils literal notranslate"><span class="pre">'show'</span></code> он эмитирует сигнал
+для отображения главного окна приложения.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.workers.dialog_worker.ShowDialogWorker.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/workers/dialog_worker.html#ShowDialogWorker.run"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.workers.dialog_worker.ShowDialogWorker.run" title="Ссылка на это определение"></a></dt>
+<dd><p>Основной цикл потока.</p>
+<p>В цикле <code class="docutils literal notranslate"><span class="pre">while</span></code> ожидает подключения к сокету с таймаутом.
+При получении данных <code class="docutils literal notranslate"><span class="pre">b&quot;show&quot;</span></code> эмитирует сигнал <code class="docutils literal notranslate"><span class="pre">show_window_signal</span></code>.
+Включает проверку <code class="docutils literal notranslate"><span class="pre">isInterruptionRequested()</span></code> для безопасного завершения.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-src.workers.sound_worker">
+<dt class="sig sig-object py" id="src.workers.sound_worker.PlayAudioWorker">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.workers.sound_worker.</span></span><span class="sig-name descname"><span class="pre">PlayAudioWorker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sound_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.8</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/workers/sound_worker.html#PlayAudioWorker"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.workers.sound_worker.PlayAudioWorker" title="Ссылка на это определение"></a></dt>
+<dd><p>Отдельный поток для воспроизведения звука в фоне.</p>
+<p>Запускается в отдельном потоке, чтобы не блокировать основной GUI-поток
+во время воспроизведения звукового файла. Использует <code class="docutils literal notranslate"><span class="pre">QMediaPlayer</span></code>
+и <code class="docutils literal notranslate"><span class="pre">QAudioOutput</span></code> для управления аудио.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.workers.sound_worker.PlayAudioWorker.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/workers/sound_worker.html#PlayAudioWorker.run"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.workers.sound_worker.PlayAudioWorker.run" title="Ссылка на это определение"></a></dt>
+<dd><p>Основной метод потока.</p>
+<p>Настраивает медиа-объекты, подключает сигналы и запускает воспроизведение.
+Блокирует поток с помощью <a class="reference external" href="https://doc.qt.io/qtforpython-6/PySide6/QtCore/QEventLoop.html#PySide6.QtCore.QEventLoop" title="(в PySide v6.10.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QEventLoop</span></code></a>, который
+завершается по окончании воспроизведения или по таймауту.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-src.focus_spinbox">
+<span id="ui"></span><h2>UI Компоненты<a class="headerlink" href="#module-src.focus_spinbox" title="Ссылка на этот заголовок"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.focus_spinbox.FocusSpinBox">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.focus_spinbox.</span></span><span class="sig-name descname"><span class="pre">FocusSpinBox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.reminder_app.ReminderApp" title="src.reminder_app.ReminderApp"><span class="pre">ReminderApp</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/focus_spinbox.html#FocusSpinBox"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.focus_spinbox.FocusSpinBox" title="Ссылка на это определение"></a></dt>
+<dd><p>QSpinBox с обработкой курсора.</p>
+<p>Этот класс переопределяет поведение QSpinBox для установки курсора в конец текста
+при клике или фокусе, чтобы упростить редактирование значения.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.focus_spinbox.FocusSpinBox.focusInEvent">
+<span class="sig-name descname"><span class="pre">focusInEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QFocusEvent</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/focus_spinbox.html#FocusSpinBox.focusInEvent"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.focus_spinbox.FocusSpinBox.focusInEvent" title="Ссылка на это определение"></a></dt>
+<dd><p>Обрабатывает событие получения фокуса, устанавливая курсор в конец текста.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> – Событие получения фокуса.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.focus_spinbox.FocusSpinBox.mousePressEvent">
+<span class="sig-name descname"><span class="pre">mousePressEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QMouseEvent</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/focus_spinbox.html#FocusSpinBox.mousePressEvent"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.focus_spinbox.FocusSpinBox.mousePressEvent" title="Ссылка на это определение"></a></dt>
+<dd><p>Обрабатывает событие клика мышью, устанавливая курсор в конец текста.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> – Событие клика мышью.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-src.reminder_dialog">
+<dt class="sig sig-object py" id="src.reminder_dialog.ReminderDialog">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.reminder_dialog.</span></span><span class="sig-name descname"><span class="pre">ReminderDialog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_dismiss</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.reminder_app.ReminderApp" title="src.reminder_app.ReminderApp"><span class="pre">ReminderApp</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/reminder_dialog.html#ReminderDialog"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.reminder_dialog.ReminderDialog" title="Ссылка на это определение"></a></dt>
+<dd><p>Диалог для отображения всплывающего уведомления.</p>
+<p>Показывает уведомление с заданным текстом в правом нижнем углу экрана
+с анимацией появления/исчезновения.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.reminder_dialog.ReminderDialog.close_with_animation">
+<span class="sig-name descname"><span class="pre">close_with_animation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/reminder_dialog.html#ReminderDialog.close_with_animation"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#src.reminder_dialog.ReminderDialog.close_with_animation" title="Ссылка на это определение"></a></dt>
+<dd><p>Закрывает диалог с анимацией исчезновения.</p>
+</dd></dl>
+
+</dd></dl>
+
+<div class="admonition-todo admonition" id="id5">
+<p class="admonition-title">План</p>
+<p>Необходимо проверить, как корректно завершается поток PlayAudioWorker при ошибке.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Нижняя область">
+        <a href="index.html" class="btn btn-neutral float-left" title="Добро пожаловать в документацию ReminderApp!" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Предыдущая</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Авторские права 2025, SheldonPuker Corparation. </p>
+  </div>
+
+  Собрано при помощи <a href="https://www.sphinx-doc.org/">Sphinx</a> с использованием
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">темы,</a>
+    предоставленной <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

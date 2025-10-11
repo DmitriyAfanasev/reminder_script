@@ -1,0 +1,29 @@
+API Reference
+=============
+
+Главное приложение
+------------------
+
+.. automodule:: reminder_app
+   :members:
+
+.. automodule:: title_bar
+   :members:
+
+Workers
+-------
+
+.. automodule:: workers.dialog_worker
+   :members:
+
+.. automodule:: workers.sound_worker
+   :members:
+
+UI Компоненты
+-------------
+
+.. automodule:: focus_spinbox
+   :members:
+
+.. automodule:: reminder_dialog
+   :members:
