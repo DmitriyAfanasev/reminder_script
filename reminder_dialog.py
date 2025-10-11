@@ -1,6 +1,11 @@
+import logging
+
 from PySide6.QtCore import Qt, QPropertyAnimation, QTimer
 from PySide6.QtWidgets import QDialog, QVBoxLayout, QLabel, QWidget
 from PySide6.QtGui import QGuiApplication
+
+
+logger = logging.getLogger(__name__)
 
 
 class ReminderDialog(QDialog):
@@ -52,9 +57,12 @@ class ReminderDialog(QDialog):
 
         self.opacity_animation.start()
 
+        logger.debug("ReminderDialog: Opacity animation initialized")
+
     def close_with_animation(self) -> None:
         """Закрывает диалог с анимацией исчезновения."""
-        # TODO: Возможно, стоит откзаться, так как фризит анимация
+        logger.debug("ReminderDialog: Start of animation to close")
         self.opacity_animation.setDirection(QPropertyAnimation.Backward)
         self.opacity_animation.finished.connect(self.close)
         self.opacity_animation.start()
+        logger.debug("ReminderDialog: Opacity animation closed")

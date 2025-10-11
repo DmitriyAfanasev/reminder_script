@@ -15,6 +15,7 @@ class FocusSpinBox(QSpinBox):
     Этот класс переопределяет поведение QSpinBox для установки курсора в конец текста
     при клике или фокусе, чтобы упростить редактирование значения.
     """
+
     def __init__(self, parent: "ReminderApp") -> None:
         """Инициализирует FocusSpinBox.
 

@@ -1,3 +1,4 @@
+import logging
 import os
 import sys
 import socket
@@ -8,8 +9,7 @@ from pathlib import Path
 from socket import socket as socket_type, error as SocketError
 from typing import ClassVar, cast
 
-import psutil
-from PySide6.QtCore import Qt, QTimer, QSettings, QUrl, QSize, QPoint
+from PySide6.QtCore import Qt, QTimer, QSettings, QSize, QPoint, Signal
 from PySide6.QtGui import QIcon, QAction, QCloseEvent
 from PySide6.QtWidgets import (
     QMainWindow,
@@ -25,11 +25,15 @@ from PySide6.QtWidgets import (
     QSpacerItem,
     QSpinBox,
 )
-from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
 
 from focus_spinbox import FocusSpinBox
 from reminder_dialog import ReminderDialog
+
+from workers import ShowDialogWorker, PlayAudioWorker
 from title_bar import TitleBar
+
+
+logger = logging.getLogger(__name__)
 
 BASEDIR = Path(__file__).resolve().parent
 
@@ -38,6 +42,7 @@ class ReminderApp(QMainWindow):
     """Главное окно приложения напоминаний о разминке."""
 
     SOCKET_PATH: ClassVar[str] = "/tmp/reminder_socket"
+    show_window_signal: ClassVar = Signal()
 
     def __init__(self) -> None:
         super().__init__()
@@ -51,9 +56,6 @@ class ReminderApp(QMainWindow):
         self.is_fullscreen = False
         self.start_time = datetime.now()
         self.last_time = datetime.now()
-
-        self.sound: QMediaPlayer
-        self.audio_output: QAudioOutput
 
         self.title_bar: TitleBar
         self.interval_slider: QSlider
@@ -77,6 +79,7 @@ class ReminderApp(QMainWindow):
         self.time_update_timer: QTimer
 
         self.server_socket: socket_type
+        self.show_dialog_worker: ShowDialogWorker
 
         self.icon_path = str(BASEDIR / "icons/icon.png")
 
@@ -94,7 +97,7 @@ class ReminderApp(QMainWindow):
         self._setup_tray()
         self.tray_icon.show()
         self._setup_socket()
-        QTimer.singleShot(200, self._init_sound)
+
         self.normal_size: QSize
         self.normal_pos: QPoint
 
@@ -275,17 +278,6 @@ class ReminderApp(QMainWindow):
         v.addWidget(self.stop_button)
         return wrapper
 
-    def _init_sound(self, sound_path=str(BASEDIR / "notification.wav")) -> None:
-        """Инициализирует звуковое уведомление.
-
-        :param sound_path: Путь до файла звукового-уведомления.
-        """
-        self.sound = QMediaPlayer()
-        self.audio_output = QAudioOutput()
-        self.sound.setAudioOutput(self.audio_output)
-        self.sound.setSource(QUrl.fromLocalFile(sound_path))
-        self.audio_output.setVolume(0.8)
-
     def _update_time(self) -> None:
         """Обновляет время последнего запуска напоминалки в меню трея."""
         self.last_time = datetime.now()
@@ -346,7 +338,7 @@ class ReminderApp(QMainWindow):
         self.tray_menu.aboutToShow.connect(self.update_tray_menu)
         self.menu_update_timer = QTimer(self)
         self.menu_update_timer.timeout.connect(self.update_tray_menu)
-        self.tray_menu.aboutToShow.connect(lambda: self.menu_update_timer.start(100))
+        self.tray_menu.aboutToShow.connect(lambda: self.menu_update_timer.start(500))
         self.tray_menu.aboutToHide.connect(self.menu_update_timer.stop)
         self.tray_icon.setContextMenu(self.tray_menu)
 
@@ -390,33 +382,25 @@ class ReminderApp(QMainWindow):
     def show_reminder(self) -> None:
         """Показывает уведомление о разминке."""
         if self.play_sound:
-            self.sound.stop()
-            self.sound.play()
+            self.worker = PlayAudioWorker(str(BASEDIR / "notification.wav"))
+            self.worker.start()
 
-        dialog = ReminderDialog(
+        # 1. Создаем и сохраняем ссылку
+        self.dialog = ReminderDialog(
             "Пора размяться! 🏃 Сделай перерыв!",
             self.auto_dismiss,
             2000 if self.auto_dismiss else 5000,
             self,
         )
-        dialog.show()
+
+        self.dialog.show()
+
         self.tray_icon.showMessage(
             "Напоминание",
             "Пора размяться! 🏃 Сделай перерыв!",
             QSystemTrayIcon.Information,
             2000 if self.auto_dismiss else 5000,
         )
-
-    @classmethod
-    def is_pycharm_running(cls) -> bool:
-        """Проверяет, запущен ли PyCharm.
-
-        :return bool: True, если PyCharm запущен, иначе False.
-        """
-        for proc in psutil.process_iter(["name"]):
-            if "pycharm" in proc.info["name"].lower():
-                return True
-        return False
 
     def _setup_socket(self) -> None:
         """Настраивает UNIX-сокет для предотвращения множественных запусков."""
@@ -435,7 +419,11 @@ class ReminderApp(QMainWindow):
         self.server_socket.listen(1)
         atexit.register(self.cleanup_socket)
         self.server_socket.settimeout(1.0)
-        QTimer.singleShot(100, self._check_socket)
+
+        self.show_dialog_worker = ShowDialogWorker(self.server_socket, self)
+        self.show_dialog_worker.start()
+
+        self.show_window_signal.connect(self.show_window)
 
     def cleanup_socket(self) -> None:
         """Очищает UNIX-сокет при закрытии приложения."""
@@ -443,18 +431,6 @@ class ReminderApp(QMainWindow):
             self.server_socket.close()
         if os.path.exists(self.SOCKET_PATH):
             os.remove(self.SOCKET_PATH)
-
-    def _check_socket(self) -> None:
-        """Проверяет входящие сообщения через UNIX-сокет."""
-        try:
-            conn, _ = self.server_socket.accept()
-            data = conn.recv(1024)
-            if data == b"show":
-                self.show_window()
-            conn.close()
-        except socket.timeout:
-            pass
-        QTimer.singleShot(100, self._check_socket)
 
     def start_reminders(self) -> None:
         """Запускает таймер напоминаний."""
@@ -508,6 +484,14 @@ class ReminderApp(QMainWindow):
 
     def quit_app(self) -> None:
         """Завершает работу приложения."""
+
+        # Используем правильное имя: self.show_dialog_worker
+        # Проверяем, существует ли объект и запущен ли он
+        if hasattr(self, "show_dialog_worker") and self.show_dialog_worker.isRunning():
+            self.show_dialog_worker.requestInterruption()
+            # Ожидание завершения потока (с небольшим таймаутом для безопасности)
+            self.show_dialog_worker.wait(1100)
+
         self.tray_icon.hide()
         self.cleanup_socket()
         self.close()

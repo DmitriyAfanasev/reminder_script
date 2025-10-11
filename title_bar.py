@@ -17,7 +17,7 @@ class TitleBar(QWidget):
         :param parent: Родительский виджет, который будет использовать это меню.
         """
         super().__init__(parent)
-        self.parent = parent # type: ignore
+        self.parent = parent  # type: ignore
         self.setFixedHeight(40)
         self.setStyleSheet("background-color: #2c3e50;")
         layout = QHBoxLayout(self)
@@ -79,7 +79,7 @@ class TitleBar(QWidget):
         self.close_button.clicked.connect(parent.close)
         layout.addWidget(self.close_button)
 
-    def mouseDoubleClickEvent(self, event : "QMouseEvent") -> None:
+    def mouseDoubleClickEvent(self, event: "QMouseEvent") -> None:
         """Обрабатывает двойной клик на заголовке для переключения полноэкранного режима."""
         if event.button() == Qt.LeftButton:
             self.parent.toggle_fullscreen()
