@@ -26,17 +26,17 @@ from PySide6.QtWidgets import (
     QMessageBox,
 )
 
-from doc_info import DOC
-from focus_spinbox import FocusSpinBox
-from reminder_dialog import ReminderDialog
+from src.doc_info import DOC
+from src.focus_spinbox import FocusSpinBox
+from src.reminder_dialog import ReminderDialog
 
-from workers import ShowDialogWorker, PlayAudioWorker
-from title_bar import TitleBar
+from src.workers import ShowDialogWorker, PlayAudioWorker
+from src.title_bar import TitleBar
 
 
 logger = logging.getLogger(__name__)
 
-BASEDIR = Path(__file__).resolve().parent
+BASEDIR = Path(__file__).resolve().parent.parent
 
 
 class ReminderApp(QMainWindow):

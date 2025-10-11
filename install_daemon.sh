@@ -21,8 +21,8 @@ source $VENV_DIR/bin/activate
 pip install PySide6 psutil pygame pulsectl
 
 # Копирование файлов приложения (предполагается, что reminder_app.py, icon.png и notification.wav находятся в текущей директории)
-cp reminder_app.py /opt/reminder_app/
-cp icon.png /opt/reminder_app/
+cp src/reminder_app.py /opt/reminder_app/
+cp icons/icon.png /opt/reminder_app/
 cp notification.wav /opt/reminder_app/
 
 # Создание файла службы systemd

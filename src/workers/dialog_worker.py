@@ -6,16 +6,17 @@ from PySide6.QtCore import QThread
 
 
 if TYPE_CHECKING:
-    from reminder_app import ReminderApp
+    from src.reminder_app import ReminderApp
 
 logger = logging.getLogger(__name__)
 
 
 class ShowDialogWorker(QThread):
-    """
-    Отдельный поток для обработки сигнала "показать окно уведомления", тем самым не блокируя GUI
-    и основной поток (в котором происходит обновление GUI) не блокируется при отправке сигнала,
-    тем самым ускоряя работу приложения.
+    """Отдельный поток для обработки сокет-сигнала "показать окно".
+
+    Этот поток не блокирует основной поток GUI и предназначен для прослушивания
+    UNIX-сокета. При получении команды ``'show'`` он эмитирует сигнал
+    для отображения главного окна приложения.
     """
 
     def __init__(
@@ -34,12 +35,11 @@ class ShowDialogWorker(QThread):
 
     def run(self) -> None:
         """
-        Получение данных от сокета, отправляемых из главного потока (в котором происходит обновление GUI).
-        Тем самым разгружаем основной поток и не блокируем его. Вот вам и многопочтка!)
+        Основной цикл потока.
 
-        # isInterruptionRequested() - проверка на прерывание потока (в случае закрытия приложения),
-        если поток прерван, то прерываем цикл while и выходим из функции `run`.
-
+        В цикле ``while`` ожидает подключения к сокету с таймаутом.
+        При получении данных ``b"show"`` эмитирует сигнал ``show_window_signal``.
+        Включает проверку ``isInterruptionRequested()`` для безопасного завершения.
         """
         while not self.isInterruptionRequested():
             # Ожидание подключения с таймаутом (блокирующая операция, но в отдельном потоке)
@@ -53,7 +53,7 @@ class ShowDialogWorker(QThread):
                 logger.debug("Successfully processed socket data")
             except socket.timeout as error:
                 logger.debug(
-                    "Socket timed out while waiting for data.\n " "Excepted : %s", error
+                    "Socket timed out while waiting for data.\n Excepted : %s", error
                 )
                 continue
             except Exception as error:

@@ -1,4 +1,4 @@
 .venv
 __pycache__/
 .idea/
-resources_rc.py
+src/resources_rc.py

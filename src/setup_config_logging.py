@@ -10,9 +10,9 @@ log_format: str = (
 date_format: str = "%Y-%m-%d %H:%M:%S"
 
 
-def setup_logger():
+def setup_logger() -> None:
     logging.basicConfig(
-        level=logging.DEBUG,
+        level=logging.INFO,
         format=log_format,
         datefmt=date_format,
     )
